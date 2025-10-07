@@ -1,17 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MAKING TRANSACTION FRAUDLESS</title>
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaction SPA</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div id="app">
-    <aside class="sidebar" id="sidebar"></aside>
-    <main class="content" id="content"></main>
+    <aside class="sidebar">
+      <h2>My SPA</h2>
+      <button onclick="showHome()">Home</button>
+    </aside>
+
+    <main class="content" id="content">
+      <!-- Content dynamically rendered -->
+    </main>
   </div>
 
-  <script src="app.js" type="module"></script>
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,115 @@
+/* Layout for 2-pane SPA */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html, #app { height: 100%; font-family: Arial, sans-serif; }
+
+#app {
+  display: flex;
+  height: 100vh;
+}
+
+.sidebar {
+  width: 250px;
+  background: #f2f4f8;
+  padding: 20px;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: #2b6cb0;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.sidebar button:hover {
+  background: #2c5282;
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+  background: #fff;
+  overflow-y: auto;
+}
+
+/* Home Page Layout */
+.home-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.upper-section {
+  flex: 3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  background: #fafafa;
+}
+
+.lower-section {
+  flex: 1;
+  padding: 15px;
+  background: #f7f9fc;
+  overflow-y: auto;
+}
+
+button.txn-btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button.txn-btn:hover {
+  background: #2c5282;
+}
+
+/* Form styling */
+#txnForm {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+#txnForm input {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+#txnForm button {
+  margin-top: 10px;
+  background: #38a169;
+}
+#txnForm button:hover {
+  background: #2f855a;
+}
+
+/* Table Styling */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+th, td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background: #2b6cb0;
+  color: white;
+}
