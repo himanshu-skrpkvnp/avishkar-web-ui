@@ -26,6 +26,22 @@ body, html, #app { height: 100%; font-family: Arial, sans-serif; }
   border-radius: 4px;
 }
 
+.sidebar h2 {
+    color: #00ffff;
+    text-shadow:
+      0 0 5px #ff0090,
+      0 0 10px #ff0062,
+      0 0 20px #00ffff,
+      0 0 40px #0ff;
+    font-family: 'Orbitron', sans-serif;
+    text-align: center;
+    letter-spacing: 1.5px;
+    margin-bottom: 20px;
+  }
+  
+
+
+
 .sidebar button:hover {
   background: #2c5282;
 }
