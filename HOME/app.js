@@ -62,7 +62,7 @@ function showTxnForm() {
     const cityAreas = {
       Pune: ["Baner", "AIT College", "Hinjewadi"],
       Varanasi: ["Gadaulia Ghat", "IIT BHU", "Kashi Vishwanath Mandir"],
-      Lucknow: ["Gomti Nager"," "," IIIT Lucknow" ,"IIM Lucknow"],
+      Lucknow: ["Gomti Nagar","IIIT Lucknow" ,"IIM Lucknow"],
       Ghazipur: ["Lord Cornwallis statue" , "PG college" , "Zamania"],
       Noida: ["IT Park","DLF Mall","Okhla Bird Sanctuary"]
     };
