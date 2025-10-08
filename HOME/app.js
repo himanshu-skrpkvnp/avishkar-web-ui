@@ -55,7 +55,7 @@ function submitTxn(event) {
   const amount = document.getElementById('amount').value;
   const receiver = document.getElementById('receiver').value;
 
-  // Simulating backend call (you can replace with fetch to Spring Boot API)
+  // TODO : just for simulation to update when  backend is ready 
   const txnData = {
     id: txnId,
     amount: amount,
