@@ -9,7 +9,7 @@ function showHome() {
   content.innerHTML = `
     <div class="home-container">
       <div class="upper-section" id="upperSection">
-        <button class="txn-btn" onclick="showTxnForm()">Initiate Transaction</button>
+        <button class="txn-btn" onclick="showTxnForm()">INITIATE TRANSACTION</button>
       </div>
 
       <div class="lower-section">
@@ -22,29 +22,71 @@ function showHome() {
 
 // Function to render the transaction form
 function showTxnForm() {
-  const upper = document.getElementById('upperSection');
-  upper.innerHTML = `
-    <form id="txnForm" onsubmit="submitTxn(event)">
-      <h3>Initiate Transaction</h3>
-      <label>Transaction ID:</label>
-      <input type="text" id="txnId" placeholder="Enter Transaction ID" required>
-
-      <label>Amount:</label>
-      <input type="number" id="amount" placeholder="Enter Amount" required>
-
-      <label>Receiver:</label>
-      <input type="text" id="receiver" placeholder="Enter Receiver Name" required>
-
-      <button type="submit">Submit</button>
-      <button type="button" onclick="cancelForm()">Cancel</button>
-    </form>
-  `;
-}
+    const upper = document.getElementById('upperSection');
+    upper.innerHTML = `
+      <form id="txnForm" onsubmit="submitTxn(event)">
+        
+        <label>TRANSACTION ID:</label>
+        <input type="text" id="txnId" placeholder="Enter Transaction ID" required>
+  
+        <label>PAYEE VPA:</label>
+        <input type="text" id="receiver" placeholder="Enter Receiver Name" required>
+  
+        <label>AMOUNT:</label>
+        <input type="number" id="amount" placeholder="Enter Amount" required>
+  
+        <label>CITY :</label>
+        <select id="city" required>
+          <option value="">-- Select City --</option>
+          <option value="Pune">Pune</option>
+          <option value="Varanasi">Varanasi</option>
+          <option value="Lucknow">Lucknow</option>
+          <option value="Ghazipur">Ghazipur</option>
+          <option value="Noida">Noida</option>
+        </select>
+  
+        <label>AREA :</label>
+        <select id="area" required>
+          <option value="">-- Select Area --</option>
+        </select>
+  
+        <button type="submit">Submit</button>
+        <button type="button" onclick="cancelForm()">Cancel</button>
+      </form>
+    `;
+  
+    // using for dynamically showing the area within the city :
+    const citySelect = document.getElementById('city');
+    const areaSelect = document.getElementById('area');
+  
+    const cityAreas = {
+      Pune: ["Baner", "AIT College", "Hinjewadi"],
+      Varanasi: ["Gadaulia Ghat", "IIT BHU", "Kashi Vishwanath Mandir"],
+      Lucknow: ["Gomti Nager"," "," IIIT Lucknow" ,"IIM Lucknow"],
+      Ghazipur: ["Lord Cornwallis statue" , "PG college" , "Zamania"],
+      Noida: ["IT Park","DLF Mall","Okhla Bird Sanctuary"]
+    };
+  
+    citySelect.addEventListener('change', () => {
+      const selectedCity = citySelect.value;
+      areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+  
+      if (selectedCity && cityAreas[selectedCity]) {
+        cityAreas[selectedCity].forEach(area => {
+          const option = document.createElement('option');
+          option.value = area;
+          option.textContent = area;
+          areaSelect.appendChild(option);
+        });
+      }
+    });
+  }
+  
 
 // Cancel the form
 function cancelForm() {
   const upper = document.getElementById('upperSection');
-  upper.innerHTML = `<button class="txn-btn" onclick="showTxnForm()">Initiate Transaction</button>`;
+  upper.innerHTML = `<button class="txn-btn" onclick="showTxnForm()">INITIATE TRANSACTION</button>`;
 }
 
 // Submit transaction

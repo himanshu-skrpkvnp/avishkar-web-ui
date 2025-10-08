@@ -79,14 +79,14 @@ body, html, #app { height: 100%; font-family: Arial, sans-serif; }
 button.txn-btn {
   padding: 12px 20px;
   font-size: 16px;
-  background: #2b6cb0;
+  background: #85ef8e;
   color: #fff;
-  border: none;
-  border-radius: 6px;
+  border: 1mm solid black;
+  border-radius: 12px;
   cursor: pointer;
 }
 button.txn-btn:hover {
-  background: #2c5282;
+  background: #13cc47;
 }
 
 /* Form styling */
