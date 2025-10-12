@@ -156,17 +156,17 @@ async function sendRequest(requestData) {
 
 // Show alert box
 function showAlert(riskScore, message) {
-  const alertBox = document.getElementById("alertBox") ;
+  const overlay = document.getElementById("alertOverlay");
+  const alertBox = document.getElementById("alertBox");
 
-  console.log("alert boxes length " + alertBox.length);
-
-  if (!alertBox) {
-    console.error("Alert box not found in DOM!");
+  if (!overlay || !alertBox) {
+    console.error("Alert overlay or box not found!");
     return;
   }
 
-  console.log("alertBox:", alertBox);
-  alertBox.style.display = "block";
+  // Show overlay and reset class
+  overlay.style.display = "flex";
+  alertBox.className = "alert";
   
   
 
@@ -188,9 +188,6 @@ function showAlert(riskScore, message) {
     alertBox.textContent = `HIGH RISK — JANAB CYBER CRIME KO REPORT KRE !!!`;
   }
 
-  setTimeout(() => {
-    alertBox.style.display = "none";
-  }, 6000);
 
 }
 
@@ -229,6 +226,10 @@ function updateHistory() {
   const container = document.getElementById('historyTableContainer');
   if (container) container.innerHTML = renderHistoryTable();
 }
+
+document.getElementById("alertOverlay").addEventListener("click", () => {
+  document.getElementById("alertOverlay").style.display = "none";
+});
 
 // Load Home Page by default
 showHome();

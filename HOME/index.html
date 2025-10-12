@@ -7,17 +7,23 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div id="app">
-    <aside class="sidebar">
-      <h2>!!! NO MORE FRAUDS !!!</h2>
-      <button onclick="showHome()">Home</button>
-    </aside>
-
-    <main class="content" id="content">
-      <!-- Content dynamically rendered -->
-    </main>
-
-    <div id = "alertBox" class="alert" ></div>
+    <div id="appContainer">
+        <div id="app">
+          <aside class="sidebar">
+            <h2>!!! NO MORE FRAUDS !!!</h2>
+            <button onclick="showHome()">Home</button>
+          </aside>
+    
+          <main class="content" id="content">
+            <!-- Content dynamically rendered -->
+          </main>
+        </div>
+      </div>
+    
+      <!-- Alert overlay (blur + centered message) -->
+      <div id="alertOverlay">
+        <div id="alertBox" class="alert"></div>
+      </div>
 
   </div>
 
