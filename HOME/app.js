@@ -26,11 +26,11 @@ function showTxnForm() {
     upper.innerHTML = `
       <form id="txnForm" onsubmit="submitTxn(event)">
         
-        <label>TRANSACTION ID:</label>
-        <input type="text" id="txnId" placeholder="Enter Transaction ID" required>
+        <label>PAYER VPA:</label>
+        <input type="text" id="payerva" placeholder="Enter payer va" required>
   
         <label>PAYEE VPA:</label>
-        <input type="text" id="receiver" placeholder="Enter Receiver Name" required>
+        <input type="text" id="payeeva" placeholder="Enter payee Name" required>
   
         <label>AMOUNT:</label>
         <input type="number" id="amount" placeholder="Enter Amount" required>
@@ -90,18 +90,37 @@ function cancelForm() {
 }
 
 // Submit transaction
-function submitTxn(event) {
+async function submitTxn(event) {
   event.preventDefault();
 
-  const txnId = document.getElementById('txnId').value;
+  const payerva = document.getElementById('payerva').value;
   const amount = document.getElementById('amount').value;
-  const receiver = document.getElementById('receiver').value;
+  const payeeva = document.getElementById('payeeva').value;
+  const city = document.getElementById('city').value ;
+  const area = document.getElementById('area').value ;
+  
+
+  const requestData = {
+    payerva: payerva,
+    payeeva: payeeva,
+    amount: amount,
+    city:city,
+    area: area
+  };
+
+  
+  // const response = sendRequest(requestData);
+
+  // const risk = response.riskScore;
+
+
+
 
   // TODO : just for simulation to update when  backend is ready 
   const txnData = {
-    id: txnId,
+    id: "2324",
     amount: amount,
-    receiver: receiver,
+    receiver: "receiver",
     time: new Date().toLocaleTimeString(),
     status: 'SUCCESS'
   };
@@ -110,9 +129,87 @@ function submitTxn(event) {
   requestHistory.unshift(txnData);
   requestHistory = requestHistory.slice(0, 10);
 
-  alert('Transaction submitted successfully!');
+
+
+
+  const response =  await sendRequest(requestData);
+  const risk = response?.riskScore?.value ?? response?.riskScore; 
+  console.log(" after the response :" + risk ) ;
+
+  showAlert(risk) ;
+
+  console.log("after risk " + risk ) ;
+
+
+
+
   cancelForm();
   updateHistory();
+}
+
+
+// function for http call 
+
+
+async function sendRequest(requestData) {
+  try {
+    const response = await fetch("http://localhost:8080/api/get-risk-score", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(requestData)
+    });
+
+    const data = await response.json();
+    console.log("Response:", data);
+    return data ;
+  } catch (error) {
+    console.error("Error sending request :", error);
+    const demoresponse = {
+       riskScore : 50 
+    }
+    console.error("utilizing dummy response :", demoresponse);
+    return demoresponse ;
+  }
+}
+
+
+
+
+// handling the alert box after the risk score handling 
+
+
+function showAlert(riskScore) {
+  const alertBox = document.getElementById("alertBox");
+  alertBox.style.display = "block";
+  alertBox.className = "alert"; // reset class
+   
+  console.log(" inside the alert  ") ;
+
+  if (riskScore === null) {
+    alertBox.classList.add("high");
+    alertBox.textContent = message;
+
+    console.log(" inside the alert null function ") ;
+
+    return;
+  }
+
+  if (riskScore < 30) {
+    alertBox.classList.add("low");
+    alertBox.textContent = `Low Risk (${riskScore}) — IS IT WORTH TAKING IT ???`;
+  } else if (riskScore < 70) {
+     
+    console.log(" inside this for medium risk ") ;
+
+    alertBox.classList.add("medium");
+    alertBox.textContent = `Medium Risk (${riskScore}) — KYA AAP SEH LENGE ???`;
+  } else {
+    alertBox.classList.add("high");
+    alertBox.textContent = `High Risk (${riskScore}) — JANAB CYBER CRIME KO REPORT KRE !!!`;
+  }
+
 }
 
 // Render request history table

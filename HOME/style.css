@@ -129,3 +129,36 @@ th {
   background: #2b6cb0;
   color: white;
 }
+
+/* alert box styling */
+/* Alert box styling */
+.alert {
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+    font-weight: 600;
+    color: white;
+    width: fit-content;
+    display: none;
+    transition: all 0.4s ease-in-out;
+  }
+  
+  .low {
+    background-color: #2e8b57; /* green */
+  }
+  
+  .medium {
+    background-color: #b42828; /* orange */
+  }
+  
+  .high {
+    background-color: #b42828; 
+    animation: blink 1s infinite;
+  }
+
+
+@keyframes blink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.3; }
+    100% { opacity: 1; }
+  }
