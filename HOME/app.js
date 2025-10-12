@@ -99,18 +99,7 @@ async function submitTxn(event) {
 
   const requestData = { payerva, payeeva, amount, city, area };
 
-  // For demo/testing: keep a transaction object for history
-  const txnData = {
-    id: Date.now(), // unique ID
-    amount,
-    receiver: payeeva,
-    time: new Date().toLocaleTimeString(),
-    status: 'SUCCESS'
-  };
-
-  // Store only last 10 requests
-  requestHistory.unshift(txnData);
-  requestHistory = requestHistory.slice(0, 10);
+  
 
   // Send request to backend
   const response = await sendRequest(requestData);
@@ -118,6 +107,22 @@ async function submitTxn(event) {
   // Safely read riskScore
   const risk = response?.riskScore?.value ?? response?.riskScore;
   const message = response?.message ?? "Risk score received";
+
+
+  // For demo/testing: keep a transaction object for history
+  const txnData = {
+    id: Date.now(), // unique ID
+    amount,
+    payeeva: payeeva,
+    payerva: payerva,
+    time: new Date().toLocaleTimeString(),
+    risk: risk
+  };
+
+  // Store only last 10 requests
+  requestHistory.unshift(txnData);
+  requestHistory = requestHistory.slice(0, 10);
+
 
   console.log("Risk Score:", risk);
   showAlert(risk, message);
@@ -197,8 +202,9 @@ function renderHistoryTable() {
     <tr>
       <td>${txn.id}</td>
       <td>${txn.amount}</td>
-      <td>${txn.receiver}</td>
-      <td>${txn.status}</td>
+      <td>${txn.payerva}</td>
+      <td>${txn.payeeva}</td>
+      <td>${txn.risk}</td>
       <td>${txn.time}</td>
     </tr>
   `).join('');
@@ -208,8 +214,9 @@ function renderHistoryTable() {
       <tr>
         <th>Txn ID</th>
         <th>Amount</th>
-        <th>Receiver</th>
-        <th>Status</th>
+        <th>Payer</th>
+        <th>Payee</th>
+        <th>Risk</th>
         <th>Time</th>
       </tr>
       ${rows}
