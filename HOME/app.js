@@ -148,7 +148,7 @@ async function sendRequest(requestData) {
 
   } catch (error) {
     console.error("Error sending request:", error);
-    const demoResponse = { riskScore: 100, message: "Dummy response used" };
+    const demoResponse = { riskScore: 50, message: "Dummy response used" };
     console.warn("Using dummy response:", demoResponse);
     return demoResponse;
   }
@@ -179,13 +179,13 @@ function showAlert(riskScore, message) {
 
   if (riskScore < 30) {
     alertBox.classList.add("low");
-    alertBox.textContent = `LOW RISK  — IS IT WORTH TAKING IT ???`;
+    alertBox.textContent = `LOW RISK - CONTINUING WITH TRANSACTION`;
   } else if (riskScore < 70) {
     alertBox.classList.add("medium");
-    alertBox.textContent = `MEDIUM RISK  — KYA AAP SEH LENGE ???`;
+    alertBox.textContent = `MEDIUM RISK - FOR ACCOUNTABILITY OF UPI REJECTING THE TRANSACTION !!!`;
   } else {
     alertBox.classList.add("high");
-    alertBox.textContent = `HIGH RISK — JANAB CYBER CRIME KO REPORT KRE !!!`;
+    alertBox.textContent = `HIGH RISK - REJECTING THE TRANSACTION AND REPORTING TO CYBER CRIME !!!`;
   }
 
 
