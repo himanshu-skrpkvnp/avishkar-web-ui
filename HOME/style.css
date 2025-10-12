@@ -133,32 +133,47 @@ th {
 /* alert box styling */
 /* Alert box styling */
 .alert {
-    padding: 12px 18px;
-    border-radius: 8px;
-    margin-top: 20px;
-    font-weight: 600;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 20px 30px;
     color: white;
-    width: fit-content;
-    display: none;
-    transition: all 0.4s ease-in-out;
+    font-weight: bold;
+    font-size: 18px;
+    border-radius: 10px;
+    text-align: center;
+    display: none; /* hidden by default */
+    z-index: 9999;
+    min-width: 250px;
+    box-shadow: 0px 0px 15px rgba(0,0,0,0.3);
+    animation: fadeIn 0.5s ease-in;
   }
   
+  /* Different color for risk levels */
   .low {
-    background-color: #2e8b57; /* green */
+    background-color: #4caf50; /* green */
   }
   
   .medium {
-    background-color: #b42828; /* orange */
+    background-color: #ff9800; /* orange */
   }
   
   .high {
-    background-color: #b42828; 
+    background-color: #b42828; /* red */
     animation: blink 1s infinite;
   }
-
-
-@keyframes blink {
-    0%   { opacity: 1; }
-    50%  { opacity: 0.3; }
-    100% { opacity: 1; }
+  
+  /* blink animation for high risk */
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
+  
+  /* fade animation */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  

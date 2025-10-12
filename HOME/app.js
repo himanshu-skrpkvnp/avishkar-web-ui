@@ -3,6 +3,7 @@
 // Local in-memory request history
 let requestHistory = [];
 
+// Show home page
 function showHome() {
   const content = document.getElementById('content');
 
@@ -22,66 +23,63 @@ function showHome() {
 
 // Function to render the transaction form
 function showTxnForm() {
-    const upper = document.getElementById('upperSection');
-    upper.innerHTML = `
-      <form id="txnForm" onsubmit="submitTxn(event)">
-        
-        <label>PAYER VPA:</label>
-        <input type="text" id="payerva" placeholder="Enter payer va" required>
-  
-        <label>PAYEE VPA:</label>
-        <input type="text" id="payeeva" placeholder="Enter payee Name" required>
-  
-        <label>AMOUNT:</label>
-        <input type="number" id="amount" placeholder="Enter Amount" required>
-  
-        <label>CITY :</label>
-        <select id="city" required>
-          <option value="">-- Select City --</option>
-          <option value="Pune">Pune</option>
-          <option value="Varanasi">Varanasi</option>
-          <option value="Lucknow">Lucknow</option>
-          <option value="Ghazipur">Ghazipur</option>
-          <option value="Noida">Noida</option>
-        </select>
-  
-        <label>AREA :</label>
-        <select id="area" required>
-          <option value="">-- Select Area --</option>
-        </select>
-  
-        <button type="submit">Submit</button>
-        <button type="button" onclick="cancelForm()">Cancel</button>
-      </form>
-    `;
-  
-    // using for dynamically showing the area within the city :
-    const citySelect = document.getElementById('city');
-    const areaSelect = document.getElementById('area');
-  
-    const cityAreas = {
-      Pune: ["Baner", "AIT College", "Hinjewadi"],
-      Varanasi: ["Gadaulia Ghat", "IIT BHU", "Kashi Vishwanath Mandir"],
-      Lucknow: ["Gomti Nagar","IIIT Lucknow" ,"IIM Lucknow"],
-      Ghazipur: ["Lord Cornwallis statue" , "PG college" , "Zamania"],
-      Noida: ["IT Park","DLF Mall","Okhla Bird Sanctuary"]
-    };
-  
-    citySelect.addEventListener('change', () => {
-      const selectedCity = citySelect.value;
-      areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
-  
-      if (selectedCity && cityAreas[selectedCity]) {
-        cityAreas[selectedCity].forEach(area => {
-          const option = document.createElement('option');
-          option.value = area;
-          option.textContent = area;
-          areaSelect.appendChild(option);
-        });
-      }
-    });
-  }
-  
+  const upper = document.getElementById('upperSection');
+  upper.innerHTML = `
+    <form id="txnForm" onsubmit="submitTxn(event)">
+      <label>PAYER VPA:</label>
+      <input type="text" id="payerva" placeholder="Enter payer va" required>
+
+      <label>PAYEE VPA:</label>
+      <input type="text" id="payeeva" placeholder="Enter payee Name" required>
+
+      <label>AMOUNT:</label>
+      <input type="number" id="amount" placeholder="Enter Amount" required>
+
+      <label>CITY :</label>
+      <select id="city" required>
+        <option value="">-- Select City --</option>
+        <option value="Pune">Pune</option>
+        <option value="Varanasi">Varanasi</option>
+        <option value="Lucknow">Lucknow</option>
+        <option value="Ghazipur">Ghazipur</option>
+        <option value="Noida">Noida</option>
+      </select>
+
+      <label>AREA :</label>
+      <select id="area" required>
+        <option value="">-- Select Area --</option>
+      </select>
+
+      <button type="submit">Submit</button>
+      <button type="button" onclick="cancelForm()">Cancel</button>
+    </form>
+  `;
+
+  // Dynamically populate areas based on city
+  const citySelect = document.getElementById('city');
+  const areaSelect = document.getElementById('area');
+
+  const cityAreas = {
+    Pune: ["Baner", "AIT College", "Hinjewadi"],
+    Varanasi: ["Gadaulia Ghat", "IIT BHU", "Kashi Vishwanath Mandir"],
+    Lucknow: ["Gomti Nagar","IIIT Lucknow","IIM Lucknow"],
+    Ghazipur: ["Lord Cornwallis statue","PG college","Zamania"],
+    Noida: ["IT Park","DLF Mall","Okhla Bird Sanctuary"]
+  };
+
+  citySelect.addEventListener('change', () => {
+    const selectedCity = citySelect.value;
+    areaSelect.innerHTML = '<option value="">-- Select Area --</option>';
+    if (selectedCity && cityAreas[selectedCity]) {
+      cityAreas[selectedCity].forEach(area => {
+        const option = document.createElement('option');
+        option.value = area;
+        option.textContent = area;
+        areaSelect.appendChild(option);
+      });
+    }
+  });
+}
 
 // Cancel the form
 function cancelForm() {
@@ -96,31 +94,16 @@ async function submitTxn(event) {
   const payerva = document.getElementById('payerva').value;
   const amount = document.getElementById('amount').value;
   const payeeva = document.getElementById('payeeva').value;
-  const city = document.getElementById('city').value ;
-  const area = document.getElementById('area').value ;
-  
+  const city = document.getElementById('city').value;
+  const area = document.getElementById('area').value;
 
-  const requestData = {
-    payerva: payerva,
-    payeeva: payeeva,
-    amount: amount,
-    city:city,
-    area: area
-  };
+  const requestData = { payerva, payeeva, amount, city, area };
 
-  
-  // const response = sendRequest(requestData);
-
-  // const risk = response.riskScore;
-
-
-
-
-  // TODO : just for simulation to update when  backend is ready 
+  // For demo/testing: keep a transaction object for history
   const txnData = {
-    id: "2324",
-    amount: amount,
-    receiver: "receiver",
+    id: Date.now(), // unique ID
+    amount,
+    receiver: payeeva,
     time: new Date().toLocaleTimeString(),
     status: 'SUCCESS'
   };
@@ -129,96 +112,88 @@ async function submitTxn(event) {
   requestHistory.unshift(txnData);
   requestHistory = requestHistory.slice(0, 10);
 
+  // Send request to backend
+  const response = await sendRequest(requestData);
 
+  // Safely read riskScore
+  const risk = response?.riskScore?.value ?? response?.riskScore;
+  const message = response?.message ?? "Risk score received";
 
-
-  const response =  await sendRequest(requestData);
-  const risk = response?.riskScore?.value ?? response?.riskScore; 
-  console.log(" after the response :" + risk ) ;
-
-  showAlert(risk) ;
-
-  console.log("after risk " + risk ) ;
-
-
-
+  console.log("Risk Score:", risk);
+  showAlert(risk, message);
 
   cancelForm();
   updateHistory();
 }
 
-
-// function for http call 
-
-
+// Send request to backend with dummy fallback
 async function sendRequest(requestData) {
   try {
     const response = await fetch("http://localhost:8080/api/get-risk-score", {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(requestData)
     });
 
+    if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+
     const data = await response.json();
-    console.log("Response:", data);
-    return data ;
+    console.log("Server Response:", data);
+    return data;
+
   } catch (error) {
-    console.error("Error sending request :", error);
-    const demoresponse = {
-       riskScore : 50 
-    }
-    console.error("utilizing dummy response :", demoresponse);
-    return demoresponse ;
+    console.error("Error sending request:", error);
+    const demoResponse = { riskScore: 100, message: "Dummy response used" };
+    console.warn("Using dummy response:", demoResponse);
+    return demoResponse;
   }
 }
 
+// Show alert box
+function showAlert(riskScore, message) {
+  const alertBox = document.getElementById("alertBox") ;
 
+  console.log("alert boxes length " + alertBox.length);
 
+  if (!alertBox) {
+    console.error("Alert box not found in DOM!");
+    return;
+  }
 
-// handling the alert box after the risk score handling 
-
-
-function showAlert(riskScore) {
-  const alertBox = document.getElementById("alertBox");
+  console.log("alertBox:", alertBox);
   alertBox.style.display = "block";
-  alertBox.className = "alert"; // reset class
-   
-  console.log(" inside the alert  ") ;
+  
+  
 
-  if (riskScore === null) {
+  // Determine risk category
+  if (riskScore === null || riskScore === undefined) {
     alertBox.classList.add("high");
-    alertBox.textContent = message;
-
-    console.log(" inside the alert null function ") ;
-
+    alertBox.textContent = message || "No data available";
     return;
   }
 
   if (riskScore < 30) {
     alertBox.classList.add("low");
-    alertBox.textContent = `Low Risk (${riskScore}) — IS IT WORTH TAKING IT ???`;
+    alertBox.textContent = `LOW RISK  — IS IT WORTH TAKING IT ???`;
   } else if (riskScore < 70) {
-     
-    console.log(" inside this for medium risk ") ;
-
     alertBox.classList.add("medium");
-    alertBox.textContent = `Medium Risk (${riskScore}) — KYA AAP SEH LENGE ???`;
+    alertBox.textContent = `MEDIUM RISK  — KYA AAP SEH LENGE ???`;
   } else {
     alertBox.classList.add("high");
-    alertBox.textContent = `High Risk (${riskScore}) — JANAB CYBER CRIME KO REPORT KRE !!!`;
+    alertBox.textContent = `HIGH RISK — JANAB CYBER CRIME KO REPORT KRE !!!`;
   }
+
+  setTimeout(() => {
+    alertBox.style.display = "none";
+  }, 6000);
 
 }
 
 // Render request history table
 function renderHistoryTable() {
-  if (requestHistory.length === 0) {
-    return `<p>No transactions yet.</p>`;
-  }
+  if (requestHistory.length === 0) return `<p>No transactions yet.</p>`;
 
-  let rows = requestHistory.map(txn => `
+  const rows = requestHistory.map(txn => `
     <tr>
       <td>${txn.id}</td>
       <td>${txn.amount}</td>
@@ -244,7 +219,8 @@ function renderHistoryTable() {
 
 // Update history section
 function updateHistory() {
-  document.getElementById('historyTableContainer').innerHTML = renderHistoryTable();
+  const container = document.getElementById('historyTableContainer');
+  if (container) container.innerHTML = renderHistoryTable();
 }
 
 // Load Home Page by default
