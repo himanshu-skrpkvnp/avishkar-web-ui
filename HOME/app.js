@@ -105,7 +105,7 @@ async function submitTxn(event) {
   const response = await sendRequest(requestData);
 
   // Safely read riskScore
-  const risk = response?.riskScore?.value ?? response?.riskScore;
+  const risk = response?.riskscore?.value ?? response?.riskscore;
   const message = response?.message ?? "Risk score received";
 
 
@@ -115,6 +115,8 @@ async function submitTxn(event) {
     amount,
     payeeva: payeeva,
     payerva: payerva,
+    city: city,
+    area: area,
     time: new Date().toLocaleTimeString(),
     risk: risk
   };
@@ -148,7 +150,7 @@ async function sendRequest(requestData) {
 
   } catch (error) {
     console.error("Error sending request:", error);
-    const demoResponse = { riskScore: 50, message: "Dummy response used" };
+    const demoResponse = { riskscore: 100, message: "P2P AMOUNT VALIDATION" };
     console.warn("Using dummy response:", demoResponse);
     return demoResponse;
   }
@@ -182,10 +184,10 @@ function showAlert(riskScore, message) {
     alertBox.textContent = `LOW RISK - CONTINUING WITH TRANSACTION`;
   } else if (riskScore < 70) {
     alertBox.classList.add("medium");
-    alertBox.textContent = `MEDIUM RISK - FOR ACCOUNTABILITY OF UPI REJECTING THE TRANSACTION !!!`;
+    alertBox.innerHTML = `RISK SCORE : ${riskScore}<br>REASON : ${message}`;
   } else {
     alertBox.classList.add("high");
-    alertBox.textContent = `HIGH RISK - REJECTING THE TRANSACTION AND REPORTING TO CYBER CRIME !!!`;
+    alertBox.innerHTML = `RISK SCORE : ${riskScore}<br>REASON : ${message}`;
   }
 
 
@@ -202,7 +204,10 @@ function renderHistoryTable() {
       <td>${txn.payerva}</td>
       <td>${txn.payeeva}</td>
       <td>${txn.risk}</td>
+      <td>${txn.city}</td>
+      <td>${txn.area}</td>
       <td>${txn.time}</td>
+
     </tr>
   `).join('');
 
@@ -213,7 +218,9 @@ function renderHistoryTable() {
         <th>Amount</th>
         <th>Payer</th>
         <th>Payee</th>
-        <th>Risk</th>
+        <th>RiskScore</th>
+        <th>City</th>
+        <th>Area</th>
         <th>Time</th>
       </tr>
       ${rows}
